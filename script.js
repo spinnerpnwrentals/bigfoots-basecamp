@@ -98,7 +98,8 @@ function initScavengerHunt() {
   const STORAGE_KEYS = {
     hunt: "bigfoots-basecamp-hunt-v2",
     found: "bigfoots-basecamp-found-v2",
-    completed: "bigfoots-basecamp-completed-v2"
+    completed: "bigfoots-basecamp-completed-v2",
+    analyticsCompleted: "bigfoots-basecamp-analytics-completed-v1"
   };
 
   const defaultBigfoots = [
@@ -153,7 +154,10 @@ function initScavengerHunt() {
     bigfoots: loadBigfoots(),
     found: [],
     admin: false,
-    confettiPlayed: localStorage.getItem(STORAGE_KEYS.completed) === "true"
+    confettiPlayed: localStorage.getItem(STORAGE_KEYS.completed) === "true",
+    analyticsCompletionTracked:
+      localStorage.getItem(STORAGE_KEYS.analyticsCompleted) === "true" ||
+      localStorage.getItem(STORAGE_KEYS.completed) === "true"
   };
 
   const elements = {
@@ -248,6 +252,15 @@ function initScavengerHunt() {
     elements.progressMeter.setAttribute("aria-valuemax", String(total));
     elements.progressBlocks.textContent = "█".repeat(found) + "░".repeat(Math.max(total - found, 0));
     elements.complete.classList.toggle("hidden", !complete);
+    if (complete && !state.analyticsCompletionTracked) {
+      state.analyticsCompletionTracked = true;
+      localStorage.setItem(STORAGE_KEYS.analyticsCompleted, "true");
+      window.basecampAnalytics?.trackEvent("scavenger_hunt_complete", {
+        page_path: window.location.pathname,
+        item_count: total
+      });
+    }
+
     if (complete && !state.confettiPlayed) {
       state.confettiPlayed = true;
       localStorage.setItem(STORAGE_KEYS.completed, "true");
@@ -353,8 +366,10 @@ function initScavengerHunt() {
 
     state.found = state.bigfoots.map(() => false);
     state.confettiPlayed = false;
+    state.analyticsCompletionTracked = false;
     saveFound();
     localStorage.removeItem(STORAGE_KEYS.completed);
+    localStorage.removeItem(STORAGE_KEYS.analyticsCompleted);
     render();
   }
 
@@ -364,9 +379,11 @@ function initScavengerHunt() {
     state.bigfoots = [...defaultBigfoots];
     state.found = state.bigfoots.map(() => false);
     state.confettiPlayed = false;
+    state.analyticsCompletionTracked = false;
     saveBigfoots();
     saveFound();
     localStorage.removeItem(STORAGE_KEYS.completed);
+    localStorage.removeItem(STORAGE_KEYS.analyticsCompleted);
     render();
   }
 

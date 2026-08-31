@@ -204,6 +204,15 @@ Never commit unless explicitly approved.
 
 ---
 
+# Analytics Events
+
+GA4 custom events supplement standard page-view tracking:
+
+- `airbnb_click`, `vrbo_click`, `booking_com_click`, and `direct_booking_click` fire from the matching booking option on `/book-your-stay/`.
+- `scavenger_hunt_complete` fires when the hunt transitions from incomplete to all current clues found; resetting allows a new completion event.
+
+---
+
 # Decision Principles
 
 When making implementation decisions without explicit user direction:

@@ -13,6 +13,42 @@
     window.dataLayer.push(arguments);
   };
 
+  function trackEvent(eventName, parameters = {}) {
+    if (typeof window.gtag !== "function") {
+      return;
+    }
+
+    try {
+      window.gtag("event", eventName, parameters);
+    } catch {
+      // Analytics must never interrupt a guest action.
+    }
+  }
+
+  window.basecampAnalytics = Object.freeze({ trackEvent });
+
+  const bookingEvents = new Set([
+    "airbnb_click",
+    "vrbo_click",
+    "booking_com_click",
+    "direct_booking_click"
+  ]);
+
+  document.addEventListener("click", (event) => {
+    const link = event.target?.closest?.("a[data-analytics-event]");
+    if (!link || !bookingEvents.has(link.dataset.analyticsEvent)) {
+      return;
+    }
+
+    trackEvent(link.dataset.analyticsEvent, {
+      page_path: window.location.pathname,
+      link_url: link.href,
+      link_text: link.textContent.trim(),
+      link_location: link.dataset.linkLocation || "booking_page",
+      booking_platform: link.dataset.bookingPlatform
+    });
+  });
+
   window.gtag("js", new Date());
   window.gtag("config", measurementId);
 
