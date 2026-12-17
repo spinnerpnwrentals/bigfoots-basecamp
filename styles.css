@@ -2190,6 +2190,51 @@ select:focus-visible {
   font-family: "Trebuchet MS", Verdana, sans-serif;
 }
 
+.parking-guide {
+  max-width: 42rem;
+  margin-top: 1rem;
+}
+
+.parking-legend {
+  margin-block: 0.85rem;
+  color: var(--forest);
+}
+
+.parking-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.parking-swatch {
+  flex: 0 0 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.2rem;
+}
+
+.parking-swatch-green {
+  background: #397134;
+}
+
+.parking-swatch-red {
+  background: #b3362b;
+}
+
+.parking-photo {
+  display: block;
+  color: var(--forest);
+}
+
+.parking-photo img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.4rem;
+  border: 1px solid rgba(45, 63, 48, 0.22);
+  border-radius: 0.75rem;
+}
+
 .callout-card {
   border-left: 4px solid var(--copper);
   border-radius: var(--radius);
