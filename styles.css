@@ -1641,6 +1641,33 @@ select:focus-visible {
   padding: 1rem;
 }
 
+.adventure-guest-review {
+  max-width: 68ch;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.adventure-review-stars {
+  color: #886015;
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+}
+
+.adventure-guest-review blockquote {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.adventure-guest-review blockquote p {
+  margin: 0;
+}
+
+.adventure-guest-review figcaption {
+  color: var(--forest);
+  font-weight: 700;
+}
+
 .explore-page .recommendation-card {
   display: flex;
   flex-direction: column;
