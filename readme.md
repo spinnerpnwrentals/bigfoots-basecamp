@@ -9,7 +9,7 @@ A static, browser-only guest portal and scavenger hunt for Bigfoot's Basecamp in
 - `script.js` controls the scavenger hunt, progress, completion state, and admin mode.
 - `_redirects` serves the app at `/scavenger` and `/scavenger/` on Netlify.
 - `assets/images/`, `assets/icons/`, and `assets/backgrounds/` are reserved for future visual assets.
-- Guest portal placeholder pages live in `guest-guide/`, `explore/`, `food-coffee/`, `mountain-conditions/`, `hot-tub/`, `family-activities/`, `bigfoot-sightings/`, `reviews/`, and `book-direct/`.
+- Guest portal placeholder pages live in `guest-guide/`, `explore/`, `food-coffee/`, `mountain-conditions/`, `hot-tub/`, `family-activities/`, `bigfoot-sightings/`, `reviews/`, and `book-your-stay/`.
 
 The official logo lives at `assets/images/bigfoots-basecamp-logo.png`.
 

@@ -113,7 +113,6 @@ Every page should include a path back to the Guest Portal.
 - Family Activities
 - Bigfoot Sightings
 - Leave a Review
-- Book Direct
 - Future AI Concierge
 - Future Owner Portal
 
@@ -208,7 +207,7 @@ Never commit unless explicitly approved.
 
 GA4 custom events supplement standard page-view tracking:
 
-- `airbnb_click`, `vrbo_click`, `booking_com_click`, and `direct_booking_click` fire from the matching booking option on `/book-your-stay/`.
+- `airbnb_click`, `vrbo_click`, and `booking_com_click` fire from the matching booking option on `/book-your-stay/`.
 - `scavenger_hunt_complete` fires when the hunt transitions from incomplete to all current clues found; resetting allows a new completion event.
 
 Owner Mode prevents GA4 from initializing in a specific browser. Visit any site route with `?owner-mode=on` to enable it and `?owner-mode=off` to disable it. The setting persists in that browser's local storage until disabled or the site's browser data is cleared; the control parameter is removed from the visible URL after it is processed.

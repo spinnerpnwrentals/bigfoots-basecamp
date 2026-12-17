@@ -70,8 +70,7 @@
   const bookingEvents = new Set([
     "airbnb_click",
     "vrbo_click",
-    "booking_com_click",
-    "direct_booking_click"
+    "booking_com_click"
   ]);
 
   document.addEventListener("click", (event) => {
