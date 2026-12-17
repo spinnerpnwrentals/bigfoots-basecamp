@@ -2122,9 +2122,18 @@ select:focus-visible {
   font-family: "Trebuchet MS", Verdana, sans-serif;
 }
 
-.parking-guide {
+.parking-grid {
+  align-items: start;
+}
+
+.parking-grid .parking-guide {
   max-width: 42rem;
-  margin-top: 1rem;
+}
+
+@media (max-width: 899px) {
+  .parking-grid.recommendation-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .parking-legend {
@@ -3641,6 +3650,10 @@ select:focus-visible {
 }
 
 @media (min-width: 900px) {
+  .comforts-grid.recommendation-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .conditions-page .warm-weather-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
