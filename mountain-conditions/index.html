@@ -60,6 +60,34 @@
       </div>
     </header>
 
+    <section class="guide-section page-panel" aria-labelledby="live-road-conditions" data-pass-report>
+      <div class="guide-section-head">
+        <p class="eyebrow">Live Road Conditions</p>
+        <h2 id="live-road-conditions">I-90 Snoqualmie Pass</h2>
+        <p>Check current chain and traction requirements before heading to Basecamp.</p>
+      </div>
+      <div aria-live="polite">
+        <div class="pass-directions">
+          <article class="pass-direction" data-pass-direction="eastbound">
+            <h3 class="eyebrow">Eastbound</h3>
+            <p>From Seattle / North Bend</p>
+            <p class="pass-restriction">Current road restrictions unavailable.</p>
+          </article>
+          <article class="pass-direction" data-pass-direction="westbound">
+            <h3 class="eyebrow">Westbound</h3>
+            <p>From Cle Elum / Ellensburg</p>
+            <p class="pass-restriction">Current road restrictions unavailable.</p>
+          </article>
+        </div>
+        <p class="pass-summary" data-pass-summary>Source: WSDOT</p>
+      </div>
+      <div class="pass-links">
+        <a class="button primary" href="https://wsdot.com/travel/real-time/mountainpasses/snoqualmie">View Official WSDOT Pass Report</a>
+        <a href="https://wsdot.com/travel/real-time/mountainpasses/tiresandchains">Washington Tire &amp; Chain Requirements</a>
+      </div>
+      <p class="pass-summary">Mountain road conditions can change rapidly. Always follow posted roadside restrictions and verify current conditions with WSDOT before traveling.</p>
+    </section>
+
     <section class="guide-section page-panel" aria-labelledby="essentials">
       <div class="guide-section-head">
         <div class="section-title-row">
@@ -166,28 +194,15 @@
           <h3>Trail Conditions</h3>
           <p>Check recent trail reports before hiking.</p>
         </article>
-        <article class="recommendation-card warm-weather-smoke">
+        <article class="recommendation-card">
           <div class="badge-list" aria-label="Categories">
             <span class="badge">Air Quality</span>
             <span class="badge">Late Summer</span>
           </div>
           <h3>Wildfire Smoke</h3>
           <p>Review current air quality during late summer, especially if smoke is in the forecast.</p>
-          <div class="aqi-live" data-aqi-widget aria-live="polite" aria-busy="true">
-            <p class="aqi-live-label">Current AQI</p>
-            <div class="aqi-live-reading" data-aqi-reading hidden>
-              <strong class="aqi-live-value" data-aqi-value></strong>
-              <div class="aqi-live-details">
-                <p class="aqi-live-category" data-aqi-category></p>
-                <p class="aqi-live-pollutant" data-aqi-pollutant hidden></p>
-              </div>
-            </div>
-            <p class="aqi-live-status" data-aqi-status>Loading current AQI…</p>
-            <p class="aqi-live-location" data-aqi-location>Snoqualmie Pass area</p>
-            <p class="aqi-live-source">Preliminary data · Updated hourly from AirNow</p>
-          </div>
           <a
-            class="button secondary aqi-live-link"
+            class="button secondary"
             href="https://www.airnow.gov/?city=Snoqualmie%20Pass&amp;state=WA&amp;country=USA"
             target="_blank"
             rel="noopener noreferrer"
@@ -370,80 +385,7 @@
       sunriseTarget.textContent = sunrise ? formatter.format(sunrise) : "Unavailable today";
       sunsetTarget.textContent = sunset ? formatter.format(sunset) : "Unavailable today";
     })();
-
-    (() => {
-      const widget = document.querySelector("[data-aqi-widget]");
-      if (!widget) return;
-
-      const reading = widget.querySelector("[data-aqi-reading]");
-      const value = widget.querySelector("[data-aqi-value]");
-      const category = widget.querySelector("[data-aqi-category]");
-      const pollutant = widget.querySelector("[data-aqi-pollutant]");
-      const location = widget.querySelector("[data-aqi-location]");
-      const status = widget.querySelector("[data-aqi-status]");
-      const categoryClasses = [
-        "aqi-live-good",
-        "aqi-live-moderate",
-        "aqi-live-sensitive",
-        "aqi-live-unhealthy",
-        "aqi-live-very-unhealthy",
-        "aqi-live-hazardous"
-      ];
-      const categoryClass = {
-        "Good": "aqi-live-good",
-        "Moderate": "aqi-live-moderate",
-        "Unhealthy for Sensitive Groups": "aqi-live-sensitive",
-        "Unhealthy": "aqi-live-unhealthy",
-        "Very Unhealthy": "aqi-live-very-unhealthy",
-        "Hazardous": "aqi-live-hazardous"
-      };
-
-      const showUnavailable = () => {
-        reading.hidden = true;
-        status.hidden = false;
-        status.textContent = "Current AQI is temporarily unavailable.";
-        widget.setAttribute("aria-busy", "false");
-      };
-
-      fetch("/.netlify/functions/current-aqi", {
-        headers: { "Accept": "application/json" }
-      })
-        .then((response) => {
-          if (!response.ok) throw new Error("AQI request failed");
-          return response.json();
-        })
-        .then((data) => {
-          const hasNumericAqi = typeof data.aqi === "number"
-            || (typeof data.aqi === "string" && data.aqi.trim() !== "");
-          const numericAqi = hasNumericAqi ? Number(data.aqi) : Number.NaN;
-          if (data.available === false || !Number.isFinite(numericAqi)) {
-            throw new Error("AQI unavailable");
-          }
-
-          value.textContent = String(Math.round(numericAqi));
-          category.textContent = typeof data.category === "string" && data.category
-            ? data.category
-            : "Category unavailable";
-
-          if (typeof data.pollutant === "string" && data.pollutant) {
-            pollutant.textContent = `Primary pollutant: ${data.pollutant}`;
-            pollutant.hidden = false;
-          } else {
-            pollutant.hidden = true;
-          }
-
-          if (location && typeof data.reportingArea === "string" && data.reportingArea) {
-            location.textContent = `Snoqualmie Pass area · ${data.reportingArea} reporting area`;
-          }
-
-          widget.classList.remove(...categoryClasses);
-          if (categoryClass[data.category]) widget.classList.add(categoryClass[data.category]);
-          status.hidden = true;
-          reading.hidden = false;
-          widget.setAttribute("aria-busy", "false");
-        })
-        .catch(showUnavailable);
-    })();
   </script>
+  <script src="/mountain-conditions/snoqualmie-pass.js" defer></script>
 </body>
 </html>
