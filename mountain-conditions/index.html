@@ -63,20 +63,90 @@
     <section class="guide-section page-panel" aria-labelledby="live-road-conditions" data-pass-report>
       <div class="guide-section-head">
         <p class="eyebrow">Live Road Conditions</p>
-        <h2 id="live-road-conditions">I-90 Snoqualmie Pass</h2>
+        <div class="pass-heading">
+          <svg class="pass-shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="pass-shield-outline">
+                <path d="M3 8Q11 8 16 3Q24 8 32 4Q40 8 48 3Q53 8 61 8V30Q61 50 32 62Q3 50 3 30Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#pass-shield-outline)">
+              <path fill="#22477d" d="M0 0h64v64H0z" />
+              <path fill="#ae3436" d="M0 0h64v22H0z" />
+              <path stroke="#fff" stroke-width="2" d="M0 22h64" />
+            </g>
+            <path fill="none" stroke="#fff" stroke-width="2.5" d="M3 8Q11 8 16 3Q24 8 32 4Q40 8 48 3Q53 8 61 8V30Q61 50 32 62Q3 50 3 30Z" />
+            <g fill="#fff" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+              <text x="32" y="17.5" font-size="8.5">INTERSTATE</text>
+              <text x="32" y="48" font-size="28">90</text>
+            </g>
+          </svg>
+          <h2 id="live-road-conditions">I-90 Snoqualmie Pass</h2>
+        </div>
         <p>Check current chain and traction requirements before heading to Basecamp.</p>
       </div>
+      <svg width="0" height="0" class="pass-icon-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="pass-tire">
+            <ellipse cx="19" cy="24" rx="13" ry="17" fill="currentColor" stroke="#252e2a" stroke-width="2" />
+            <ellipse cx="22" cy="24" rx="8" ry="12" fill="#3e4b44" stroke="#acb1a4" stroke-width="1.4" />
+            <ellipse cx="22" cy="24" rx="4" ry="7" fill="#e7deca" />
+            <path d="m10 13 4 2m-6 5 4 2m-4 5 4 2m-2 5 4 2" fill="none" stroke="#acb1a4" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+          <g id="pass-chains">
+            <use href="#pass-tire" />
+            <g fill="none" stroke="#d4d9d7" stroke-width="2">
+              <path d="M12 9q-6 15 0 30M12 9q13 6 18 23M10 37q10-2 20-20M8 20l12 20M8 28 23 8" />
+              <ellipse cx="19" cy="24" rx="12" ry="16" stroke-dasharray="3 2" />
+            </g>
+          </g>
+          <symbol id="pass-icon-clear" viewBox="0 0 48 48">
+            <use href="#pass-tire" />
+            <path d="m31 24 5 5 9-12" fill="none" stroke="#387548" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </symbol>
+          <symbol id="pass-icon-traction" viewBox="0 0 48 48">
+            <use href="#pass-tire" />
+            <g fill="none" stroke="var(--pass-accent)" stroke-width="2" stroke-linecap="round">
+              <path d="M38 15v18m-8-14 16 10m0-10L30 29m5-12 3 3 3-3m-6 14 3-3 3 3" />
+            </g>
+          </symbol>
+          <symbol id="pass-icon-chains" viewBox="0 0 48 48">
+            <use href="#pass-chains" />
+            <path d="M36 30h8" stroke="#b45d23" stroke-width="3" stroke-linecap="round" />
+          </symbol>
+          <symbol id="pass-icon-all-chains" viewBox="0 0 48 48">
+            <use href="#pass-chains" />
+            <path d="m39 14 8 15H31Z" fill="#a5443d" stroke="#fff4ea" stroke-linejoin="round" />
+            <path d="M39 19v4m0 3v.1" stroke="#fff4ea" stroke-width="1.8" stroke-linecap="round" />
+          </symbol>
+          <symbol id="pass-icon-closed" viewBox="0 0 48 48">
+            <path d="m13 17-4 23m26-23 4 23M12 31h24" stroke="#4d524e" stroke-width="4" stroke-linecap="round" />
+            <rect x="4" y="12" width="40" height="14" rx="2" fill="#a5443d" stroke="#70302a" stroke-width="2" />
+            <path d="m8 24 7-10m5 10 7-10m5 10 7-10" stroke="#fff1db" stroke-width="3" />
+          </symbol>
+          <symbol id="pass-icon-unknown" viewBox="0 0 48 48">
+            <use href="#pass-tire" color="#747b75" />
+            <path d="M34 18a5 5 0 1 1 8 4c-3 2-4 3-4 5m0 5v.1" fill="none" stroke="#626a64" stroke-width="2.5" stroke-linecap="round" />
+          </symbol>
+        </defs>
+      </svg>
       <div aria-live="polite">
         <div class="pass-directions">
           <article class="pass-direction" data-pass-direction="eastbound">
             <h3 class="eyebrow">Eastbound</h3>
             <p>From Seattle / North Bend</p>
-            <p class="pass-restriction">Current road restrictions unavailable.</p>
+            <p class="pass-restriction">
+              <svg class="pass-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#pass-icon-unknown" /></svg>
+              <span>Current road restrictions unavailable.</span>
+            </p>
           </article>
           <article class="pass-direction" data-pass-direction="westbound">
             <h3 class="eyebrow">Westbound</h3>
             <p>From Cle Elum / Ellensburg</p>
-            <p class="pass-restriction">Current road restrictions unavailable.</p>
+            <p class="pass-restriction">
+              <svg class="pass-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#pass-icon-unknown" /></svg>
+              <span>Current road restrictions unavailable.</span>
+            </p>
           </article>
         </div>
         <p class="pass-summary" data-pass-summary>Source: WSDOT</p>

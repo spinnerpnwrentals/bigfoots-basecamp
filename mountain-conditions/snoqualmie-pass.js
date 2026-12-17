@@ -12,13 +12,24 @@
   });
   const unavailable = "Current road restrictions unavailable.";
 
+  function illustrationFor(status, message) {
+    // Only distinguish artwork within statuses already classified by the server.
+    if (status === "severe") return /\bchains (?:are )?required (?:on|for) all vehicles\b/i.test(message) ? "all-chains" : "closed";
+    if (status === "required") return /\bchains?\b/i.test(message) ? "chains" : "traction";
+    if (status === "advised") return "traction";
+    return status === "clear" ? "clear" : "unknown";
+  }
+
   function render(report) {
     const stale = report && Date.now() >= report.expiresAt;
 
     for (const card of widget.querySelectorAll("[data-pass-direction]")) {
       const observation = report?.directions[card.dataset.passDirection];
       card.dataset.status = stale ? "unknown" : observation?.status ?? "unknown";
-      card.querySelector(".pass-restriction").textContent = observation
+      const restriction = card.querySelector(".pass-restriction");
+      const icon = illustrationFor(card.dataset.status, observation?.message);
+      restriction.querySelector("use").setAttribute("href", `#pass-icon-${icon}`);
+      restriction.querySelector("span").textContent = observation
         ? (stale ? `Last reported: ${observation.message}` : observation.message)
         : unavailable;
     }

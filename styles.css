@@ -1701,6 +1701,35 @@ select:focus-visible {
   color: #444a3b;
 }
 
+.pass-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pass-heading h2 {
+  min-width: 0;
+}
+
+.pass-shield,
+.pass-icon {
+  flex: none;
+  width: auto;
+}
+
+.pass-shield {
+  height: clamp(2.75rem, 7vw, 3.75rem);
+}
+
+.pass-icon {
+  height: clamp(2.25rem, 5vw, 2.75rem);
+  color: var(--deep-forest);
+}
+
+.pass-icon-defs {
+  position: absolute;
+}
+
 .pass-directions {
   display: grid;
   gap: 0.85rem;
@@ -1726,6 +1755,9 @@ select:focus-visible {
 }
 
 .pass-direction .pass-restriction {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-top: 0.7rem;
   padding: 0.65rem 0.8rem;
   border-left: 4px solid var(--pass-accent);
